@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import {InputBox} from './components/index.js'
+import { Route, Routes } from 'react-router-dom'
+import { About, Contact, Footer, Github, Header, InputBox, User } from './components/index.js'
 import useCurrencyInfo from './hooks/useCurrencyInfo.js'
 
-function App() {
+function CurrencyConverter() {
   const [amount, setAmount] = useState(0)
   const [from, setFrom] = useState("usd")
   const [to, setTo] = useState("inr")
@@ -29,14 +30,14 @@ function App() {
 
   const BackgroundImage = 'https://t3.ftcdn.net/jpg/07/60/15/06/360_F_760150631_YbT94qOV9ZyUUTrQPc6ibFBYVtGdH4SS.jpg'
   return (
-    <div
-          className="w-full h-screen flex flex-wrap justify-center items-center bg-cover bg-no-repeat"
-          style={{
-              backgroundImage: `url('${BackgroundImage}')`,
-          }}
-      >
+      <div
+      className="w-full h-screen flex flex-wrap justify-center items-center bg-cover bg-no-repeat"
+      style={{
+          backgroundImage: `url('${BackgroundImage}')`,
+        }}
+        >
           <div className="w-full">
-              <div className="w-full max-w-md mx-auto border border-gray-60 rounded-lg p-5 backdrop-blur-sm bg-white/30">
+              <div className="w-full max-w-md mx-auto border border-gray-60 rounded-lg p-5 backdrop-blur-sm bg-white/20">
                   <form
                       onSubmit={(e) => {
                           e.preventDefault();
@@ -48,7 +49,7 @@ function App() {
                               label="From"
                               amount={amount}
                               currencyOptions={options}
-                              onCurrencyChange={(currency)=>setAmount(amount)}
+                              onCurrencyChange={(currency)=>setFrom(currency)}
                               selectCurrency={from }
                               onAmountChange={(amount)=>setAmount(amount)}
                           />
@@ -79,6 +80,24 @@ function App() {
               </div>
           </div>
       </div>
+  )
+}
+
+function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<CurrencyConverter />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/github" element={<Github />} />
+          <Route path='/user/:userid' element={<User />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
   )
 }
 
